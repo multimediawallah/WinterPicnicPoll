@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RNP Transport Poll 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Yantramanav:wght@400;700&family=Gotu&display=swap');
+
+        :root {
+            --primary: #1a4d2e;
+            --gold: #d4af37;
+            --bg: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Yantramanav', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* Branding Header */
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            width: 80px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-family: 'Gotu', sans-serif;
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        /* Container */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Screens */
+        .screen {
+            display: none; /* Hidden by default */
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s ease;
+        }
+        .screen.active {
+            display: block;
+        }
+
+        h2 { 
+            color: var(--primary); 
+            margin-bottom: 30px; 
+            font-weight: 700; 
+            line-height: 1.4;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        input:focus { border-color: var(--primary); outline: none; }
+
+        /* Buttons */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+        .btn-outline {
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(26, 77, 46, 0.2); }
+
+        /* Footer */
+        .footer {
+            padding: 15px;
+            background: #eee;
+            color: #666;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Loader */
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--gold);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="https://i.postimg.cc/RVVdHym8/RNP-LOGO.png" alt="RNP Logo" class="logo">
+        <h1>रामगढ़ नागरिक परिषद</h1>
+        <p style="margin: 5px 0 0 0; font-size: 0.9rem;">विंटर पिकनिक 2026</p>
+    </div>
+
+    <div class="container">
+
+        <div id="screen-name" class="screen active">
+            <h2>स्वागत है! पोल शुरू करने के लिए अपना नाम लिखें।</h2>
+            <input type="text" id="username" placeholder="आपका शुभ नाम">
+            <button class="btn" onclick="nextScreen('screen-q1')">आगे बढ़ें</button>
+        </div>
+
+        <div id="screen-q1" class="screen">
+            <h2>आप 18 जनवरी को कार्यक्रम स्थल पर कैसे पहुँचेंगे?</h2>
+            <button class="btn btn-outline" onclick="selectTransport('Personal Vehicle')">निजी वाहन (Personal Vehicle)</button>
+            <button class="btn btn-outline" onclick="selectTransport('Parishad Bus')">परिषद द्वारा व्यवस्थित एसी बस</button>
+        </div>
+
+        <div id="screen-vehicle" class="screen">
+            <h2>आपके वाहन का प्रकार?</h2>
+            <button class="btn btn-outline" onclick="selectVehicle('Two Wheeler')">दो पहिया (Two Wheeler)</button>
+            <button class="btn btn-outline" onclick="selectVehicle('Four Wheeler')">चार पहिया (Four Wheeler)</button>
+        </div>
+
+        <div id="screen-car-space" class="screen">
+            <h2>क्या आपके वाहन में अन्य परिषद साथी के लिए स्थान उपलब्ध है?</h2>
+            <button class="btn btn-outline" onclick="selectSpace('Yes')">हाँ (Yes)</button>
+            <button class="btn btn-outline" onclick="selectSpace('No')">नहीं (No)</button>
+        </div>
+
+        <div id="screen-bus" class="screen">
+            <h2>कृपया अपना बोर्डिंग पॉइंट चुनें</h2>
+            <button class="btn btn-outline" onclick="selectBus('Kakurgachi')">काकुड़गाछी (Kakurgachi)</button>
+            <button class="btn btn-outline" onclick="selectBus('Howrah AC')">हावड़ा एसी (Howrah AC)</button>
+        </div>
+
+        <div id="screen-loading" class="screen">
+            <div class="loader"></div>
+            <p>आपका जवाब सुरक्षित किया जा रहा है...</p>
+        </div>
+
+        <div id="screen-success" class="screen">
+            <h2 style="color: var(--primary);">धन्यवाद!</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">पोल में भाग लेने के लिए आभार।</p>
+            <p style="color: var(--gold); font-weight: bold; font-size: 1.5rem;">18 तारीख को आपसे भेंट होगी।</p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Custom multimedia interface for events curated by <b>Multimediawallah</b>
+    </div>
+
+    <script>
+        // ==========================================
+        // CONFIGURATION
+        // ==========================================
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKc-Gt4PIcIY0aYwFlaJTkIy5z1Z6il7iTQptsrNnqdxdFzwnFqPFmVLzn8es1ABKORA/exec"; 
+        // ==========================================
+
+        let formData = {
+            name: "",
+            transport: "",
+            vehicle: "",
+            space: "",
+            boarding: ""
+        };
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // Step 1: Name
+        function nextScreen(nextId) {
+            const nameInput = document.getElementById('username').value;
+            if(!nameInput.trim()) {
+                alert("कृपया अपना नाम लिखें।");
+                return;
+            }
+            formData.name = nameInput;
+            showScreen(nextId);
+        }
+
+        // Step 2: Transport Mode
+        function selectTransport(mode) {
+            formData.transport = mode;
+            if(mode === 'Personal Vehicle') {
+                showScreen('screen-vehicle');
+            } else {
+                showScreen('screen-bus');
+            }
+        }
+
+        // Branch 1: Vehicle Type
+        function selectVehicle(type) {
+            formData.vehicle = type;
+            if(type === 'Four Wheeler') {
+                showScreen('screen-car-space');
+            } else {
+                // End for Two Wheeler
+                submitData();
+            }
+        }
+
+        // Branch 1b: Car Space
+        function selectSpace(ans) {
+            formData.space = ans;
+            // End for Car
+            submitData();
+        }
+
+        // Branch 2: Bus Stop
+        function selectBus(stop) {
+            formData.boarding = stop;
+            // End for Bus
+            submitData();
+        }
+
+        // Final Submission to Google Sheet
+        function submitData() {
+            showScreen('screen-loading');
+
+            const data = new FormData();
+            data.append('name', formData.name);
+            data.append('transport', formData.transport);
+            data.append('vehicle', formData.vehicle);
+            data.append('space', formData.space);
+            data.append('boarding', formData.boarding);
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: data,
+                mode: 'no-cors' 
+            })
+            .then(() => {
+                showScreen('screen-success');
+            })
+            .catch(error => {
+                alert("त्रुटि: डेटा सेव नहीं हो सका। कृपया पुनः प्रयास करें।");
+                console.error('Error!', error.message);
+                showScreen('screen-name');
+            });
+        }
+    </script>
+</body>
+</html>
